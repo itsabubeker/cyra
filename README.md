@@ -207,3 +207,7 @@ Never edit a migration that has been released: write a new one instead.
   offers a copy-link and download option for those.
 - **Upgrades back up the database automatically** whenever they change it.
   See [Database migrations](#database-migrations) for how to restore one.
+
+## License
+
+[MIT](LICENSE)
