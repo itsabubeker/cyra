@@ -1,13 +1,18 @@
 name: cyra
 
+# Settings come from a .env file next to this one (see .env.example).
+# To build the image from source instead of pulling it:
+#   docker compose -f compose.yaml -f compose.build.yaml up -d --build
 services:
   cyra:
-    build: .
-    image: cyra
+    # Set CYRA_VERSION in .env to pin a release, e.g. 0.1 (gets 0.1.x fixes)
+    # or 0.1.0 (never changes).
+    image: ghcr.io/itsabubeker/cyra:${CYRA_VERSION:-latest}
     ports:
       - '${CYRA_PORT:-3000}:3000'
     volumes:
       - ${MEDIA_PATH:?set MEDIA_PATH in .env}:/media:ro
+      # The database, and its automatic pre-upgrade backups.
       - cyra-data:/data
     environment:
       TMDB_API_KEY: ${TMDB_API_KEY:?set TMDB_API_KEY in .env}

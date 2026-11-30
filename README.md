@@ -11,14 +11,67 @@ per-user accounts and watched state.
 In production the server also serves the web app, so there is only one thing
 to run and one address to open.
 
-## Requirements
+## Quick start with Docker
 
-- [Node.js](https://nodejs.org) 22 or newer (includes npm)
-- A [TMDB](https://www.themoviedb.org/settings/api) account for an API read
-  access token (free)
-- A folder of movie files
+You need [Docker](https://docs.docker.com/get-docker/) with Compose, a folder
+of movie files, and a free [TMDB](https://www.themoviedb.org/settings/api)
+account for an **API Read Access Token**.
 
-## 1. Install
+1. Make a folder for Cyra and download the compose file and settings template
+   into it:
+
+   ```bash
+   mkdir cyra && cd cyra
+   curl -fsSL -o compose.yaml https://raw.githubusercontent.com/itsabubeker/cyra/main/compose.yaml
+   curl -fsSL -o .env https://raw.githubusercontent.com/itsabubeker/cyra/main/.env.example
+   ```
+
+   On Windows PowerShell, use `curl.exe` instead of `curl`, or download the
+   two files from GitHub by hand (save `.env.example` as `.env`).
+
+2. Edit `.env` and fill in the three required values:
+
+   ```env
+   MEDIA_PATH=/srv/movies
+   TMDB_API_KEY=your-tmdb-read-access-token
+   JWT_SECRET=a-long-random-string
+   ```
+
+   - `MEDIA_PATH`: your movie folder on this machine (`E:/Movies` with Docker
+     Desktop on Windows).
+   - `TMDB_API_KEY`: the long **API Read Access Token**, not the short API key.
+   - `JWT_SECRET`: any long random string, e.g. the output of
+     `openssl rand -hex 48`.
+
+3. Start it:
+
+   ```bash
+   docker compose up -d
+   ```
+
+Open **http://localhost:3000** and continue with [First run](#first-run).
+Your movie folder is mounted read-only; the database lives in the `cyra-data`
+volume.
+
+**Updating:** run `docker compose pull && docker compose up -d`. The server
+backs up the database and migrates it on startup (see
+[Database migrations](#database-migrations)). To stay on one release line, set
+`CYRA_VERSION=0.1` in `.env`.
+
+**Remote access:** put Cyra behind a reverse proxy with HTTPS (Caddy, Traefik,
+nginx) before exposing it to the internet. Stream URLs carry the login token
+(see [Things to know](#things-to-know)).
+
+## Run from source
+
+Use this to develop Cyra, or to run it without Docker. You need
+[Node.js](https://nodejs.org) 22 or newer (includes npm), a TMDB API Read
+Access Token and a folder of movie files.
+
+To build the Docker image from your checkout instead, run
+`docker compose -f compose.yaml -f compose.build.yaml up -d --build`.
+
+### 1. Install
 
 The server and the web app each have their own dependencies, so install both:
 
@@ -27,7 +80,7 @@ npm install
 npm --prefix web install
 ```
 
-## 2. Configure
+### 2. Configure
 
 Create a `.env` file in the project root:
 
@@ -51,9 +104,9 @@ To generate a `JWT_SECRET`:
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-## 3. Run
+### 3. Run
 
-### For everyday use (production)
+#### For everyday use (production)
 
 Build everything once, then start the server:
 
@@ -65,7 +118,7 @@ npm run start:prod
 Open **http://localhost:3000**. Run `npm run build` again after pulling new
 changes.
 
-### While developing
+#### While developing
 
 Use two terminals. The server restarts when you change `src/`, and the web app
 reloads instantly when you change `web/src/`:
@@ -81,12 +134,12 @@ npm run dev:web
 Open **http://localhost:5173**. Vite forwards every `/api` request to the
 server on port 3000, so both must be running.
 
-## 4. First run
+## First run
 
 1. Open the app. On a fresh install it asks you to **create the admin
    account**. This screen only appears while no users exist.
-2. You land in an empty library. Click **Scan media folder** to index the
-   files in `MEDIA_DIR`.
+2. You land in an empty library. Click **Scan media folder** to index your
+   movie folder (`MEDIA_PATH` in Docker, `MEDIA_DIR` from source).
 3. Then click **Match to TMDB** (the library and the Admin dashboard both
    offer it). Movies appear in the library when matching finishes.
 4. Open **Admin → Review** for files TMDB couldn't place with confidence, and
@@ -107,6 +160,7 @@ Run these from the project root.
 | `npm test`           | Server unit tests                                            |
 | `npm run test:e2e`   | Server end-to-end tests (in-memory database)                 |
 | `npm run lint`       | Lints the server code                                        |
+| `npm run typecheck`  | Type-checks the server and its tests                         |
 | `npm run gen:api`    | Regenerates the web app's API types from `docs/openapi.json` |
 | `npm run migration:generate -- src/database/migrations/<Name>` | Writes a migration for your entity changes |
 | `npm run migration:show` / `migration:revert` | Lists migrations / undoes the last one |
@@ -182,8 +236,8 @@ Never edit a migration that has been released: write a new one instead.
   Run `npm run build`.
 - **A movie won't play / "Open in an external player"**: either the browser
   can't decode that file (see below), or the file isn't reachable. Check that
-  `MEDIA_DIR` points at a folder that exists (an unplugged external drive
-  causes this).
+  `MEDIA_PATH` (Docker) or `MEDIA_DIR` (from source) points at a folder that
+  exists (an unplugged external drive causes this).
 - **Movies have no backdrop or description**: those details are saved when a
   movie is first matched. Movies matched before details were added don't have
   them yet.

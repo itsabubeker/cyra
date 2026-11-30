@@ -29,4 +29,4 @@ docs
 # Docker files themselves don't affect the image.
 Dockerfile
 .dockerignore
-compose.yaml
+compose*.yaml

@@ -7,7 +7,7 @@ plus a React web app (`web/`) that the API serves in production. See
 ## Commands
 
 Server (project root): `npm run start:dev`, `npm test`, `npm run test:e2e`,
-`npm run lint`, `npm run format`.
+`npm run lint`, `npm run typecheck`, `npm run format`.
 Web (`web/`): `npm run dev`, `npm run typecheck`, `npm run build`,
 `npm run format`.
 
