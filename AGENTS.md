@@ -26,6 +26,9 @@ Lint, typecheck and tests must pass before a change is done.
   `UsersModule`, never the reverse.
 - `movies` owns the `Movie`, `MediaFile` and `WatchRecord` repositories; other
   modules import `MoviesModule` to use them.
+- Schema changes need a migration (`npm run migration:generate`, then register
+  it in `src/database/database.config.ts`). Never edit a released migration.
+  New entities go in that file's `entities` list too.
 - Bugs in pure functions (parsers, matchers, `parseRange`): add a row to the
   table-driven spec first, then fix the code.
 

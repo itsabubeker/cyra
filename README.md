@@ -108,6 +108,8 @@ Run these from the project root.
 | `npm run test:e2e`   | Server end-to-end tests (in-memory database)                 |
 | `npm run lint`       | Lints the server code                                        |
 | `npm run gen:api`    | Regenerates the web app's API types from `docs/openapi.json` |
+| `npm run migration:generate -- src/database/migrations/<Name>` | Writes a migration for your entity changes |
+| `npm run migration:show` / `migration:revert` | Lists migrations / undoes the last one |
 
 Inside `web/`: `npm run typecheck` checks types and `npm run format` formats
 the web code with Prettier.
@@ -143,6 +145,35 @@ curl http://localhost:3000/docs-json -o docs/openapi.json
 npm run gen:api
 ```
 
+## Database migrations
+
+The server applies any pending migrations every time it starts, so upgrading
+is just installing the new version and restarting. Your library, accounts and
+watch history are kept.
+
+Before it changes a database that holds data, the server saves a full copy
+next to it, e.g. `data/media.db.backup-2026-11-30T10-39-39-247Z` (in Docker,
+inside the `cyra-data` volume). To undo an upgrade, stop the server, replace
+`media.db` with the backup and run the previous version. Delete old backups
+whenever you like. A migration that fails is rolled back, so the database is
+left as it was and the server refuses to start until it's fixed.
+`npm run migration:run` does not make a backup.
+
+To change the schema, edit the entity, then generate a migration against your
+local database (it must already be up to date) and register it:
+
+```bash
+npm run migration:generate -- src/database/migrations/AddMovieGenres
+```
+
+1. Read the generated SQL. SQLite can't alter a column in place, so TypeORM
+   often copies the table into a new one; check that no data is dropped.
+2. Add the new class to the end of `migrations` in
+   [`src/database/database.config.ts`](src/database/database.config.ts).
+3. Run `npm run test:e2e`, which builds a fresh database from every migration.
+
+Never edit a migration that has been released: write a new one instead.
+
 ## Troubleshooting
 
 - **"Can't reach your Cyra server"**: the API isn't running. In development,
@@ -174,5 +205,5 @@ npm run gen:api
   MKV and MOV depend on the browser and codecs; AVI, WMV, FLV, MPEG and TS
   are listed and streamed but need an external player such as VLC. The app
   offers a copy-link and download option for those.
-- **The database schema syncs automatically** (`synchronize: true`). That is
-  fine for development; switch to migrations before relying on the data.
+- **Upgrades back up the database automatically** whenever they change it.
+  See [Database migrations](#database-migrations) for how to restore one.
