@@ -13,7 +13,7 @@ export function AccountPage() {
       <section className="flex flex-col gap-3.5 border-[#1c1c1f] px-5 py-10 md:border-r md:px-11 md:py-12">
         <p className="eyebrow">Signed in as</p>
         <h1 className="display text-6xl md:text-8xl md:leading-[0.85]">{user.username}</h1>
-        <p className="font-mono text-xs tracking-[0.1em] text-amber uppercase">{user.role}</p>
+        <p className="font-mono text-xs tracking-[0.1em] text-primary uppercase">{user.role}</p>
         <div className="flex-1" />
         <Button variant="outline" size="lg" className="mt-6 self-start text-sm font-medium" onClick={signOut}>
           Sign out

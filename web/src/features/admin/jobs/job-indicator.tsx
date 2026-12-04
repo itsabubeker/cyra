@@ -14,11 +14,13 @@ export function JobIndicator({ className }: { className?: string }) {
       aria-live="polite"
       className={cn(
         'flex items-center gap-2.5 rounded-full font-mono text-xs tracking-[0.06em] whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        running ? 'text-amber' : 'text-muted-foreground hover:text-foreground',
+        running ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
         className,
       )}
     >
-      {running && <span className="size-[7px] animate-pulse rounded-full bg-amber shadow-[0_0_10px_var(--amber)]" />}
+      {running && (
+        <span className="size-[7px] animate-pulse rounded-full bg-primary shadow-[0_0_10px_var(--primary)]" />
+      )}
       {running ? progressLabel(job) : 'IDLE'}
     </Link>
   );

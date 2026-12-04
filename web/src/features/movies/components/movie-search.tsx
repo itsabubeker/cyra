@@ -52,7 +52,7 @@ export function MovieSearch({ className, enableShortcut = false }: MovieSearchPr
     <div
       role="search"
       className={cn(
-        'flex h-10 items-center gap-2.5 rounded-full border border-foreground/20 bg-card/70 px-4 backdrop-blur-md transition-colors focus-within:border-amber',
+        'flex h-10 items-center gap-2.5 rounded-full border border-foreground/20 bg-card/70 px-4 backdrop-blur-md transition-colors focus-within:border-primary',
         className,
       )}
     >

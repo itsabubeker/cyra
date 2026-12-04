@@ -95,7 +95,10 @@ function LinkedMovie({ movie }: { movie: Movie }) {
         <p className="font-mono text-[11px] text-muted-foreground">
           {[movie.year, movie.runtime ? formatRuntime(movie.runtime) : null].filter(Boolean).join(' · ')}
         </p>
-        <Link to={paths.movie(movie.id)} className="text-xs font-medium underline underline-offset-4 hover:text-amber">
+        <Link
+          to={paths.movie(movie.id)}
+          className="text-xs font-medium underline underline-offset-4 hover:text-primary"
+        >
           Open movie page
         </Link>
       </div>

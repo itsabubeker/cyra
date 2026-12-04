@@ -10,7 +10,7 @@ interface FormAlertProps {
 
 const TONES = {
   error: 'text-danger',
-  warning: 'rounded-lg border border-amber-border bg-amber-surface p-3.5 text-soft [&_svg]:text-amber',
+  warning: 'rounded-lg border border-primary-border bg-primary-surface p-3.5 text-soft [&_svg]:text-primary',
   info: 'rounded-lg border border-input bg-card p-3.5 text-soft',
 } as const;
 

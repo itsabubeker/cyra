@@ -23,12 +23,12 @@ export function UserRow({ user, isCurrentUser, onDelete }: UserRowProps) {
           <span
             className={cn(
               'font-mono text-[11px] tracking-[0.1em] uppercase',
-              user.role === 'admin' ? 'text-amber' : 'text-muted-foreground',
+              user.role === 'admin' ? 'text-primary' : 'text-muted-foreground',
             )}
           >
             {user.role}
           </span>
-          <span className="font-mono text-[11px] text-amber">{isCurrentUser ? 'YOU' : ''}</span>
+          <span className="font-mono text-[11px] text-primary">{isCurrentUser ? 'YOU' : ''}</span>
         </span>
       </div>
       <Button

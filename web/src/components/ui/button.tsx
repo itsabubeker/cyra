@@ -14,7 +14,7 @@ const buttonVariants = cva(
           "border border-foreground/30 bg-transparent hover:border-foreground/60 hover:bg-foreground/5",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/70",
         ghost: "text-muted-foreground hover:bg-accent hover:text-foreground",
-        link: "rounded-none px-0 font-mono text-xs tracking-[0.08em] uppercase underline underline-offset-4 hover:text-amber",
+        link: "rounded-none px-0 font-mono text-xs tracking-[0.08em] uppercase underline underline-offset-4 hover:text-primary",
       },
       size: {
         default: "h-10 px-5 has-[>svg]:px-4",

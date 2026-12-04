@@ -18,7 +18,7 @@ export function AuthLayout({ eyebrow, description, children }: AuthLayoutProps) 
       <main className="relative flex w-full max-w-md flex-col justify-center gap-8 px-6 py-12 sm:px-12">
         <div className="flex flex-col gap-3">
           <Logo className="text-6xl" />
-          {eyebrow && <p className="eyebrow text-amber">{eyebrow}</p>}
+          {eyebrow && <p className="eyebrow text-primary">{eyebrow}</p>}
           {description && <p className="text-[15px] leading-relaxed text-muted-foreground">{description}</p>}
         </div>
         {children}

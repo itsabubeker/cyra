@@ -31,7 +31,7 @@ export function AdminMatchPanel({ movieId, files }: AdminMatchPanelProps) {
     >
       <h2 className="eyebrow flex justify-between">
         <span>Admin · Match</span>
-        <span className="text-amber">
+        <span className="text-primary">
           {files.length} {files.length === 1 ? 'file' : 'files'}
         </span>
       </h2>

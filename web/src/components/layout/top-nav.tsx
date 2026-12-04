@@ -15,7 +15,7 @@ interface TopNavProps {
 const navLinkClasses = ({ isActive }: { isActive: boolean }) =>
   cn(
     'border-b pb-1 font-mono text-xs font-medium tracking-[0.1em] outline-none transition-colors focus-visible:text-foreground',
-    isActive ? 'border-amber text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
+    isActive ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
   );
 
 export function TopNav({ transparentAtTop }: TopNavProps) {

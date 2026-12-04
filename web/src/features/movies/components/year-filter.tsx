@@ -35,7 +35,7 @@ export function YearFilter({ year, onChange }: YearFilterProps) {
         onBlur={() => apply()}
         placeholder="Year"
         aria-label="Filter by release year"
-        className="h-8 w-24 rounded-full border border-input bg-transparent px-3.5 text-[13px] outline-none [appearance:textfield] placeholder:text-soft focus-visible:border-amber [&::-webkit-inner-spin-button]:appearance-none"
+        className="h-8 w-24 rounded-full border border-input bg-transparent px-3.5 text-[13px] outline-none [appearance:textfield] placeholder:text-soft focus-visible:border-primary [&::-webkit-inner-spin-button]:appearance-none"
       />
     </form>
   );

@@ -20,7 +20,7 @@ export function TmdbMovieOption({ movie, score, disabled, onSelect }: TmdbMovieO
       onClick={() => onSelect(movie)}
       className={cn(
         'group grid w-full cursor-pointer grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3.5 rounded-lg border border-border py-2 pr-3 pl-2 text-left outline-none transition-colors',
-        'hover:border-amber hover:bg-amber-surface focus-visible:border-amber focus-visible:bg-amber-surface disabled:cursor-wait disabled:opacity-60',
+        'hover:border-primary hover:bg-primary-surface focus-visible:border-primary focus-visible:bg-primary-surface disabled:cursor-wait disabled:opacity-60',
       )}
     >
       <Poster path={movie.posterPath} title={movie.title} size="w92" showFallbackText={false} className="w-11" />
@@ -31,7 +31,7 @@ export function TmdbMovieOption({ movie, score, disabled, onSelect }: TmdbMovieO
           {showOriginal && ` · ${movie.originalTitle}`}
         </span>
       </span>
-      <span className="font-mono text-[11px] text-muted-foreground group-hover:text-amber">
+      <span className="font-mono text-[11px] text-muted-foreground group-hover:text-primary">
         {score !== undefined ? formatPercent(score) : 'MATCH →'}
       </span>
     </button>

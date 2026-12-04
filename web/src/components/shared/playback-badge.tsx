@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 
 const SUPPORT_COLORS = {
   browser: 'text-success',
-  maybe: 'text-amber',
+  maybe: 'text-primary',
   external: 'text-danger',
 } as const;
 

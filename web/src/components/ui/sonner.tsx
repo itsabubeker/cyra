@@ -15,7 +15,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       icons={{
         success: <CircleCheckIcon className="size-4 text-success" />,
         info: <InfoIcon className="size-4" />,
-        warning: <TriangleAlertIcon className="size-4 text-amber" />,
+        warning: <TriangleAlertIcon className="size-4 text-primary" />,
         error: <OctagonXIcon className="size-4 text-danger" />,
         loading: <Loader2Icon className="size-4 animate-spin" />,
       }}

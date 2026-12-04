@@ -43,7 +43,7 @@ export function LibraryStats() {
         to={`${paths.admin.files}?status=unmatched`}
         className={cn(
           'col-span-2 flex flex-col gap-1.5 px-6 py-5 outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-foreground sm:col-span-1',
-          unmatched ? 'bg-amber text-background' : 'border-l',
+          unmatched ? 'bg-primary text-background' : 'border-l',
         )}
       >
         {unmatched === undefined ? (

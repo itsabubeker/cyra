@@ -24,7 +24,7 @@ export function MovieCard({ movie, index, onPlay, onToggleWatched }: MovieCardPr
           to={paths.movie(movie.id)}
           data-grid-item
           aria-label={`${title}${year ? ` (${year})` : ''}${watched ? ', watched' : ''}`}
-          className="block outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-amber"
+          className="block outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
         >
           <Poster
             path={posterPath}
@@ -57,7 +57,7 @@ export function MovieCard({ movie, index, onPlay, onToggleWatched }: MovieCardPr
             aria-label={watched ? `Mark ${title} as not watched` : `Mark ${title} as watched`}
             aria-pressed={watched}
             onClick={() => onToggleWatched(movie)}
-            className={cn('bg-background/40', watched && 'border-amber text-amber')}
+            className={cn('bg-background/40', watched && 'border-primary text-primary')}
           >
             <Check />
           </Button>

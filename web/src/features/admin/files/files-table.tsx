@@ -41,8 +41,8 @@ export function FilesTable({ files, selectedId, onSelect }: FilesTableProps) {
                 data-state={file.id === selectedId ? 'selected' : undefined}
                 onClick={() => onSelect(file)}
                 className={cn(
-                  'cursor-pointer border-[#1c1c1f] data-[state=selected]:bg-amber-surface',
-                  isLowConfidence(file) && 'shadow-[inset_2px_0_0_var(--amber)]',
+                  'cursor-pointer border-[#1c1c1f] data-[state=selected]:bg-primary-surface',
+                  isLowConfidence(file) && 'shadow-[inset_2px_0_0_var(--primary)]',
                 )}
               >
                 <TableCell className="py-3">
@@ -53,7 +53,7 @@ export function FilesTable({ files, selectedId, onSelect }: FilesTableProps) {
                       event.stopPropagation();
                       onSelect(file);
                     }}
-                    className="block w-full cursor-pointer truncate text-left font-mono text-xs outline-none focus-visible:text-amber"
+                    className="block w-full cursor-pointer truncate text-left font-mono text-xs outline-none focus-visible:text-primary"
                   >
                     {fileName(file.relativePath)}
                   </button>

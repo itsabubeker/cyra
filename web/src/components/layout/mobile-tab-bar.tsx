@@ -30,7 +30,7 @@ export function MobileTabBar() {
         >
           {({ isActive }) => (
             <>
-              <span aria-hidden className={cn('h-0.5 w-[18px]', isActive && 'bg-amber')} />
+              <span aria-hidden className={cn('h-0.5 w-[18px]', isActive && 'bg-primary')} />
               {tab.label}
             </>
           )}

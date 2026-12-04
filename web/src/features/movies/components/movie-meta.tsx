@@ -24,7 +24,7 @@ export function MovieMeta({ movie, showVotes = false, showImdb = false, classNam
       {runtime ? <li>{formatRuntime(runtime)}</li> : null}
       {voteAverage ? (
         <li>
-          <span className="text-amber">{formatRating(voteAverage)}★</span>
+          <span className="text-primary">{formatRating(voteAverage)}★</span>
           {showVotes && voteCount ? <span> ({formatCount(voteCount)} votes)</span> : null}
         </li>
       ) : null}
@@ -34,7 +34,7 @@ export function MovieMeta({ movie, showVotes = false, showImdb = false, classNam
             href={imdbUrl(imdbId)}
             target="_blank"
             rel="noreferrer"
-            className="underline underline-offset-4 hover:text-amber"
+            className="underline underline-offset-4 hover:text-primary"
           >
             IMDb ↗
           </a>

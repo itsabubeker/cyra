@@ -37,7 +37,7 @@ export function MatchScore({ file, className }: { file: MatchInfo; className?: s
   const low = isLowConfidence(file);
 
   return (
-    <span className={cn('font-mono text-xs', low ? 'text-amber' : 'text-body', className)}>
+    <span className={cn('font-mono text-xs', low ? 'text-primary' : 'text-body', className)}>
       {file.matchScore === null ? '—' : formatPercent(file.matchScore)}
       {low && <span className="sr-only"> (low confidence)</span>}
     </span>
@@ -49,7 +49,7 @@ export function MatchSummary({ file }: { file: MatchInfo }) {
     <span className="flex shrink-0 items-center gap-1.5 text-[13px] whitespace-nowrap">
       <span className={MATCH_STATUS_COLORS[file.matchStatus]}>{MATCH_STATUS_LABELS[file.matchStatus]}</span>
       {file.matchScore !== null && <span className="text-muted-foreground">· {formatPercent(file.matchScore)}</span>}
-      {isLowConfidence(file) && <span className="text-amber">· check</span>}
+      {isLowConfidence(file) && <span className="text-primary">· check</span>}
     </span>
   );
 }

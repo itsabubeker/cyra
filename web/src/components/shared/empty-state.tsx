@@ -37,7 +37,7 @@ export function EmptyState({
     >
       {backdrop && <Backdrop src={sceneBackground} fade="center" className="-z-10" />}
       {indicator}
-      {eyebrow && <p className="eyebrow text-amber">{eyebrow}</p>}
+      {eyebrow && <p className="eyebrow text-primary">{eyebrow}</p>}
       <h2 className="display text-4xl leading-none text-balance sm:text-5xl">{title}</h2>
       {description && <div className="max-w-md text-[15px] leading-relaxed text-muted-foreground">{description}</div>}
       {children && <div className="mt-2 flex flex-wrap items-center justify-center gap-2">{children}</div>}

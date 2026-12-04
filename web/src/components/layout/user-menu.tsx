@@ -26,7 +26,7 @@ export function UserMenu() {
       <DropdownMenuContent align="end" className="w-52">
         <DropdownMenuLabel className="flex flex-col gap-0.5">
           <span className="display truncate text-xl">{user.username}</span>
-          <span className="eyebrow text-[10px] text-amber">{user.role}</span>
+          <span className="eyebrow text-[10px] text-primary">{user.role}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>

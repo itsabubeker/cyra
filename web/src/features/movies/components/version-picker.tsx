@@ -22,7 +22,7 @@ export function VersionPicker({ files, selectedId, onSelect }: VersionPickerProp
             key={file.id}
             className={cn(
               'flex cursor-pointer flex-col gap-2 rounded-lg border px-4 py-3.5 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-ring',
-              selected ? 'border-amber-border bg-amber-surface' : 'border-border bg-card hover:border-input',
+              selected ? 'border-primary-border bg-primary-surface' : 'border-border bg-card hover:border-input',
             )}
           >
             <span className="flex items-start gap-2.5">
@@ -38,10 +38,10 @@ export function VersionPicker({ files, selectedId, onSelect }: VersionPickerProp
                 aria-hidden
                 className={cn(
                   'mt-0.5 grid size-3.5 shrink-0 place-items-center rounded-full border-[1.5px]',
-                  selected ? 'border-amber' : 'border-subtle',
+                  selected ? 'border-primary' : 'border-subtle',
                 )}
               >
-                {selected && <span className="size-1.5 rounded-full bg-amber" />}
+                {selected && <span className="size-1.5 rounded-full bg-primary" />}
               </span>
               <span className="text-[13px] font-medium break-all">{fileName(file.relativePath)}</span>
             </span>

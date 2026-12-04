@@ -32,7 +32,7 @@ export function ExternalPlayerPanel({ streamUrl, fileName, reason }: ExternalPla
   return (
     <section className="flex w-full max-w-lg flex-col gap-5 rounded-2xl border border-input bg-card/90 p-6 backdrop-blur-md">
       <div className="flex flex-col gap-2">
-        <p className="eyebrow text-amber">External player</p>
+        <p className="eyebrow text-primary">External player</p>
         <h2 className="display text-4xl leading-none">Open in an external player</h2>
         <p className="text-sm leading-relaxed text-body">
           {REASONS[reason]} Play it with a desktop player like VLC: copy the stream URL and open it as a network stream,

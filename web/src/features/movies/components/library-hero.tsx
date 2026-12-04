@@ -24,7 +24,7 @@ export function LibraryHero({ movie }: LibraryHeroProps) {
     >
       <Backdrop path={movie.backdropPath} fade="hero" />
       <div className="relative flex w-full max-w-3xl min-w-0 flex-col gap-4 px-5 pb-10 md:px-11 md:pb-14">
-        <p className="eyebrow text-amber">Now showing{movie.watched ? '' : ' · Not yet seen'}</p>
+        <p className="eyebrow text-primary">Now showing{movie.watched ? '' : ' · Not yet seen'}</p>
         <MovieTitle id="hero-title" title={movie.title} variant="hero" className="line-clamp-3 pb-1" />
         {movie.tagline && (
           <p className="max-w-xl font-serif text-xl leading-snug text-soft md:text-[22px]">{movie.tagline}</p>

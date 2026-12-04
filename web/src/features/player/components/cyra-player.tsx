@@ -23,7 +23,7 @@ interface CyraPlayerProps {
 }
 
 const SKIN_THEME = {
-  '--media-accent-color': 'var(--amber)',
+  '--media-accent-color': 'var(--primary)',
   '--media-font-family': 'var(--font-sans)',
   '--media-border-radius': '0',
 } as CSSProperties;

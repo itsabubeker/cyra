@@ -12,35 +12,44 @@
   --radius: 0.625rem;
   --nav-height: 4.25rem;
 
-  --background: #0a0a0b;
-  --foreground: #efeae2;
-  --card: #131315;
-  --card-foreground: #efeae2;
-  --popover: #131315;
-  --popover-foreground: #efeae2;
-  --primary: #efeae2;
-  --primary-foreground: #0a0a0b;
-  --secondary: #1c1c1f;
-  --secondary-foreground: #efeae2;
-  --muted: #1c1c1f;
-  --muted-foreground: #9a948a;
-  --accent: #1c1c1f;
-  --accent-foreground: #efeae2;
-  --destructive: #ffb08a;
-  --border: #232326;
-  --input: #2a2a2e;
-  --ring: #ffd27a;
+  /* Surfaces — cool blue-black neutrals */
+  --background: #090b0e;
+  --foreground: #e8eef5;
+  --card: #11151a;
+  --card-foreground: #e8eef5;
+  --popover: #11151a;
+  --popover-foreground: #e8eef5;
 
-  --sunken: #0e0e10;
-  --soft: #d8d2c8;
-  --body: #a8a299;
-  --subtle: #6b665f;
-  --amber: #ffd27a;
-  --amber-surface: #17160f;
-  --amber-border: #5a4c26;
-  --success: #a9d8a0;
-  --info: #9fc3ff;
-  --danger: #ffb08a;
+  /* Primary */
+  --primary: #2f9bff;
+  --primary-foreground: #04111f;
+  --primary-hover: #5ab0ff;
+  --primary-active: #1a85e6;
+  --primary-soft: #a6d3ff;
+  --primary-surface: #0d1824;
+  --primary-border: #173d60;
+
+  --secondary: #191e25;
+  --secondary-foreground: #e8eef5;
+  --muted: #191e25;
+  --muted-foreground: #8b95a3;
+  --accent: #19212c;
+  --accent-foreground: #e8eef5;
+  --destructive: #ff6b7a;
+  --border: #21262e;
+  --input: #29303a;
+  --ring: #2f9bff;
+
+  /* Text + surface scale */
+  --sunken: #0c0f13;
+  --soft: #cdd5df;
+  --body: #9ea8b5;
+  --subtle: #5f6875;
+
+  /* Status */
+  --success: #4fd1a5;
+  --info: #56d4f0;
+  --danger: #ff6b7a;
 }
 
 @keyframes indeterminate {
@@ -55,6 +64,7 @@
 @theme inline {
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -70,6 +80,11 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-surface: var(--primary-surface);
+  --color-primary-border: var(--primary-border);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -85,9 +100,6 @@
   --color-soft: var(--soft);
   --color-body: var(--body);
   --color-subtle: var(--subtle);
-  --color-amber: var(--amber);
-  --color-amber-surface: var(--amber-surface);
-  --color-amber-border: var(--amber-border);
   --color-success: var(--success);
   --color-info: var(--info);
   --color-danger: var(--danger);
@@ -107,7 +119,7 @@
   }
 
   ::selection {
-    @apply bg-amber text-background;
+    @apply bg-primary text-primary-foreground;
   }
 
   @media (width >= 48rem) {
@@ -122,18 +134,18 @@
 }
 
 @utility display {
-  @apply font-serif font-normal italic leading-[0.9] tracking-tight;
+  @apply font-display font-normal italic leading-[0.9] tracking-tight;
   overflow-wrap: anywhere;
 }
 
 @utility film-strip {
   background-color: var(--background);
-  background-image: repeating-linear-gradient(90deg, transparent 0 14px, #1c1c1f 14px 26px);
+  background-image: repeating-linear-gradient(90deg, transparent 0 14px, var(--secondary) 14px 26px);
   background-size: 26px 10px;
   background-repeat: repeat-x;
   background-position: 0 6px;
 }
 
 @utility poster-placeholder {
-  background: repeating-linear-gradient(45deg, #151517 0 8px, #1a1a1d 8px 16px);
+  background: repeating-linear-gradient(45deg, #13171d 0 8px, #181d24 8px 16px);
 }

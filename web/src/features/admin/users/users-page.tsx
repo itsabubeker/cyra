@@ -29,7 +29,7 @@ export function UsersPage() {
       <section className="flex flex-col px-4 py-8 md:px-11">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h1 className="display text-5xl md:text-[56px]">Who's watching</h1>
-          <label className="flex h-10 items-center gap-2.5 rounded-full border border-input bg-card px-4 focus-within:border-amber sm:w-64">
+          <label className="flex h-10 items-center gap-2.5 rounded-full border border-input bg-card px-4 focus-within:border-primary sm:w-64">
             <Search className="size-4 text-muted-foreground" aria-hidden />
             <input
               type="search"

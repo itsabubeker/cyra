@@ -60,7 +60,7 @@ function LowConfidenceRow({ file, onFix }: { file: MediaFile; onFix: () => void 
         </span>
       </div>
       <span className="display hidden truncate text-xl text-soft md:block">{movie ? `→ ${movie.title}` : ''}</span>
-      <span className="hidden font-mono text-[13px] text-amber md:block">{formatPercent(file.matchScore ?? 0)}</span>
+      <span className="hidden font-mono text-[13px] text-primary md:block">{formatPercent(file.matchScore ?? 0)}</span>
       <Button variant="outline" size="sm" onClick={onFix}>
         Fix match…
       </Button>

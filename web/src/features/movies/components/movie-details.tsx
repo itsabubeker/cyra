@@ -71,7 +71,7 @@ export function MovieDetails({ movie }: { movie: MovieDetail }) {
               variant="outline"
               aria-pressed={movie.watched}
               onClick={() => toggle(movie)}
-              className={cn('text-sm font-medium', movie.watched && 'border-amber text-amber')}
+              className={cn('text-sm font-medium', movie.watched && 'border-primary text-primary')}
             >
               {movie.watched ? <Check /> : <span className="size-4 rounded-full border-[1.5px] border-current" />}
               {movie.watched ? 'Watched' : 'Mark watched'}

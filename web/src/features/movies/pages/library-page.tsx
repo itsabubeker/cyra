@@ -88,7 +88,7 @@ export function LibraryPage() {
               aria-pressed={hideWatched}
               title="Hides watched movies among the ones loaded so far"
               onClick={() => filters.setHideWatched(!hideWatched)}
-              className={cn('border-input font-medium text-soft', hideWatched && 'border-amber text-amber')}
+              className={cn('border-input font-medium text-soft', hideWatched && 'border-primary text-primary')}
             >
               Hide watched
             </Button>
