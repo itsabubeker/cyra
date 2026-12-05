@@ -12,19 +12,19 @@ In production the server also serves the web app, so there is only one thing
 to run and one address to open.
 
 <p align="center">
-  <img src="docs/image/cyra-1.png" alt="Cyra library" width="900">
+  <img src="docs/images/cyra-1.png" alt="Cyra library" width="900">
 </p>
 
 ## Screenshots
 
 <table>
   <tr>
-    <td><img src="docs/image/cyra-2.png" alt="Cyra screenshot 2"></td>
-    <td><img src="docs/image/cyra-3.png" alt="Cyra screenshot 3"></td>
+    <td><img src="docs/images/cyra-2.png" alt="Cyra screenshot 2"></td>
+    <td><img src="docs/images/cyra-3.png" alt="Cyra screenshot 3"></td>
   </tr>
   <tr>
-    <td><img src="docs/image/cyra-4.png" alt="Cyra screenshot 4"></td>
-    <td><img src="docs/image/cyra-5.png" alt="Cyra screenshot 5"></td>
+    <td><img src="docs/images/cyra-4.png" alt="Cyra screenshot 4"></td>
+    <td><img src="docs/images/cyra-5.png" alt="Cyra screenshot 5"></td>
   </tr>
 </table>
 
