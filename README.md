@@ -11,6 +11,23 @@ per-user accounts and watched state.
 In production the server also serves the web app, so there is only one thing
 to run and one address to open.
 
+<p align="center">
+  <img src="docs/image/cyra-1.png" alt="Cyra library" width="900">
+</p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/image/cyra-2.png" alt="Cyra screenshot 2"></td>
+    <td><img src="docs/image/cyra-3.png" alt="Cyra screenshot 3"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/image/cyra-4.png" alt="Cyra screenshot 4"></td>
+    <td><img src="docs/image/cyra-5.png" alt="Cyra screenshot 5"></td>
+  </tr>
+</table>
+
 ## Quick start with Docker
 
 You need [Docker](https://docs.docker.com/get-docker/) with Compose, a folder
@@ -151,19 +168,19 @@ server on port 3000, so both must be running.
 
 Run these from the project root.
 
-| Command              | What it does                                                 |
-| -------------------- | ------------------------------------------------------------ |
-| `npm run start:dev`  | Starts the API in watch mode                                 |
-| `npm run dev:web`    | Starts the web app dev server (Vite) on port 5173            |
-| `npm run build`      | Builds the web app into `web/dist`, then the server into `dist` |
-| `npm run start:prod` | Runs the built server, which also serves the built web app   |
-| `npm test`           | Server unit tests                                            |
-| `npm run test:e2e`   | Server end-to-end tests (in-memory database)                 |
-| `npm run lint`       | Lints the server code                                        |
-| `npm run typecheck`  | Type-checks the server and its tests                         |
-| `npm run gen:api`    | Regenerates the web app's API types from `docs/openapi.json` |
-| `npm run migration:generate -- src/database/migrations/<Name>` | Writes a migration for your entity changes |
-| `npm run migration:show` / `migration:revert` | Lists migrations / undoes the last one |
+| Command                                                        | What it does                                                    |
+| -------------------------------------------------------------- | --------------------------------------------------------------- |
+| `npm run start:dev`                                            | Starts the API in watch mode                                    |
+| `npm run dev:web`                                              | Starts the web app dev server (Vite) on port 5173               |
+| `npm run build`                                                | Builds the web app into `web/dist`, then the server into `dist` |
+| `npm run start:prod`                                           | Runs the built server, which also serves the built web app      |
+| `npm test`                                                     | Server unit tests                                               |
+| `npm run test:e2e`                                             | Server end-to-end tests (in-memory database)                    |
+| `npm run lint`                                                 | Lints the server code                                           |
+| `npm run typecheck`                                            | Type-checks the server and its tests                            |
+| `npm run gen:api`                                              | Regenerates the web app's API types from `docs/openapi.json`    |
+| `npm run migration:generate -- src/database/migrations/<Name>` | Writes a migration for your entity changes                      |
+| `npm run migration:show` / `migration:revert`                  | Lists migrations / undoes the last one                          |
 
 Inside `web/`: `npm run typecheck` checks types and `npm run format` formats
 the web code with Prettier.
